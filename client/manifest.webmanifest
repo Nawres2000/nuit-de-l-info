@@ -1,0 +1,10 @@
+{
+  "name": "Musée 2046 · Les souvenirs du futur",
+  "short_name": "Musée 2046",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#0d1b2a",
+  "lang": "fr",
+  "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

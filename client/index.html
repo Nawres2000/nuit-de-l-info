@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Musée 2046 · Les souvenirs du futur</title>
+  <meta name="description" content="Le musée en ligne des réussites de l'Humanité entre 2006 et 2046 : salles thématiques, frise, visites guidées, un copilote IA responsable et un Casino du Temps.">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <a class="skip-link" href="#copilot-input" data-open-copilot>Aller au copilote Mnémo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Musée 2046, accueil">
+        <span class="brand-mark" aria-hidden="true">⌛</span>
+        <span class="brand-text"><strong>Musée 2046</strong><small>Les souvenirs du futur</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span class="visually-hidden">Ouvrir le</span> Menu</button>
+        <ul id="main-nav" class="nav-list">
+          <li><a href="#/salles">Salles</a></li>
+          <li><a href="#/frise">Frise 2006-2046</a></li>
+          <li><a href="#/visites">Visites guidées</a></li>
+          <li><a href="#/casino">Casino du Temps</a></li>
+          <li><a href="#/copilote">Notre copilote</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <span class="token-badge" title="Jetons de Curiosité (sans valeur réelle)"><span aria-hidden="true">🪙</span> <span id="token-count">10</span><span class="visually-hidden"> jetons de curiosité</span></span>
+        <div class="a11y-wrap">
+          <button id="a11y-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="a11y-panel"><span aria-hidden="true">♿</span><span class="visually-hidden">Réglages d'accessibilité</span></button>
+          <div id="a11y-panel" class="a11y-panel" role="group" aria-label="Réglages d'accessibilité" hidden>
+            <p class="panel-title">Accessibilité</p>
+            <div class="font-row" role="group" aria-label="Taille du texte">
+              <button type="button" data-font="down" aria-label="Réduire le texte">A−</button>
+              <span class="font-value" aria-hidden="true">100 %</span>
+              <button type="button" data-font="up" aria-label="Agrandir le texte">A+</button>
+              <button type="button" data-font="reset">Réinitialiser</button>
+            </div>
+            <label><input type="checkbox" name="contrast"> Contraste renforcé</label>
+            <label><input type="checkbox" name="dyslexia"> Lecture facilitée (espacements)</label>
+            <label><input type="checkbox" name="reduceMotion"> Réduire les animations</label>
+            <label>Thème
+              <select name="theme">
+                <option value="auto">Automatique</option>
+                <option value="dark">Nuit</option>
+                <option value="light">Jour</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-copilot" type="button" data-open-copilot aria-controls="copilot"><span aria-hidden="true">🧭</span> Demander à Mnémo</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="notice">Ce musée a besoin de JavaScript pour ses salles interactives.</p></noscript>
+  </main>
+
+  <aside id="copilot" class="copilot" aria-labelledby="copilot-title" hidden>
+    <div class="copilot-head">
+      <div>
+        <h2 id="copilot-title"><span aria-hidden="true">🧭</span> Mnémo, guide copilote</h2>
+        <p class="copilot-status"><span id="copilot-status" class="status-dot">Vérification…</span> · <a href="#/copilote">Comment ça marche ?</a></p>
+      </div>
+      <button type="button" class="icon-btn" id="copilot-close"><span aria-hidden="true">✕</span><span class="visually-hidden">Fermer le copilote</span></button>
+    </div>
+    <div class="copilot-settings">
+      <label>Niveau d'explication
+        <select id="copilot-level">
+          <option value="enfant">Enfant (8-12 ans)</option>
+          <option value="standard" selected>Standard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </label>
+      <label class="switch"><input type="checkbox" id="copilot-noai"> Mode sans IA</label>
+    </div>
+    <div id="copilot-log" class="copilot-log" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="msg msg-bot">
+        <p>Bonjour ! Je suis <strong>Mnémo</strong>. Je vous aide à <strong>trouver et comprendre les œuvres</strong> du musée, à votre niveau. Je ne connais que la collection, et je vous dis quand je ne sais pas.</p>
+      </div>
+    </div>
+    <div class="copilot-examples" aria-label="Exemples de questions">
+      <button type="button" class="chip" data-example>Propose-moi un parcours de 15 minutes sur la santé</button>
+      <button type="button" class="chip" data-example>Explique simplement comment on a photographié un trou noir</button>
+      <button type="button" class="chip" data-example>Que s'est-il passé en 2041 ?</button>
+    </div>
+    <form id="copilot-form" class="copilot-form">
+      <label for="copilot-input" class="visually-hidden">Votre question à Mnémo</label>
+      <textarea id="copilot-input" rows="2" maxlength="400" placeholder="Posez votre question sur le musée…" aria-describedby="copilot-count"></textarea>
+      <div class="form-row">
+        <span id="copilot-count" class="char-count">0 / 400</span>
+        <button class="btn" type="submit">Envoyer <span aria-hidden="true">➤</span></button>
+      </div>
+    </form>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Musée 2046</strong> — imaginé pendant la Nuit de l'Info 2026 (20e édition). Les œuvres datées après 2026 sont des <em>souvenirs du futur</em> : de la fiction assumée.</p>
+      <ul class="footer-links">
+        <li><a href="#/a-propos">À propos & accessibilité</a></li>
+        <li><a href="#/copilote">Notre copilote</a></li>
+        <li><a href="litha/demo/">Composant ☕ litha-coffee-loader</a></li>
+        <li><a href="pitch/">Pitch 180 s</a></li>
+        <li><button type="button" class="link-btn" id="coffee-break">☕ Pause café</button></li>
+      </ul>
+      <p class="small">Zéro cookie, zéro traceur, zéro police externe. Fonctionne hors connexion en mode sans IA.</p>
+    </div>
+  </footer>
+
+  <div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <litha-coffee-loader id="boot-loader" drink="lungo" title="Ouverture du musée…" brand="2046"></litha-coffee-loader>
+</body>
+</html>
