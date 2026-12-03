@@ -1,0 +1,71 @@
+{
+  "tours": [
+    {
+      "id": "essentiel",
+      "title": "L'essentiel en 10 minutes",
+      "emoji": "⏱️",
+      "duration": 10,
+      "audience": "Tout public",
+      "description": "Six réussites incontournables, du smartphone à l'Archive de l'Humanité.",
+      "steps": ["smartphone-2007", "crispr-2012", "trou-noir-image-2019", "arn-messager-2020", "accord-paris-2015", "archive-humanite-2046"]
+    },
+    {
+      "id": "explorateurs",
+      "title": "Petits explorateurs (8-12 ans)",
+      "emoji": "🧒",
+      "duration": 15,
+      "audience": "Enfants et familles",
+      "description": "Des robots sur Mars et les comètes, des arbres contre le désert : une visite à hauteur d'enfant avec des explications simples.",
+      "steps": ["philae-2014", "ingenuity-2021", "dart-2022", "raspberry-pi-2012", "muraille-verte-2038", "base-lunaire-2035"],
+      "level": "enfant"
+    },
+    {
+      "id": "sante",
+      "title": "Soigner le vivant",
+      "emoji": "🩺",
+      "duration": 15,
+      "audience": "Collège, lycée, curieux",
+      "description": "Vingt ans de médecine, de CRISPR à la voix retrouvée.",
+      "steps": ["crispr-2012", "car-t-2017", "arn-messager-2020", "paludisme-r21-2023", "neuroprothese-2023", "paludisme-elimine-2039", "voix-retrouvee-2045"]
+    },
+    {
+      "id": "futur",
+      "title": "Voyage vers 2046",
+      "emoji": "🛸",
+      "duration": 20,
+      "audience": "Rêveuses et rêveurs",
+      "description": "Uniquement des souvenirs du futur… avant qu'ils ne s'effacent de nos mémoires.",
+      "steps": ["enzymes-plastique-2029", "signes-traduction-2030", "droit-reparation-2034", "ia-frugale-2036", "batterie-sodium-2040", "fusion-reseau-2041", "baltique-restauree-2044", "archive-humanite-2046"]
+    },
+    {
+      "id": "climat",
+      "title": "Réparer la planète",
+      "emoji": "🌱",
+      "duration": 12,
+      "audience": "Tout public",
+      "description": "Ce que la coopération a déjà réparé, et ce qu'elle réparera.",
+      "steps": ["ozone-2023", "accord-paris-2015", "solaire-prix-2010", "ciment-bas-carbone-2031", "muraille-verte-2038", "baltique-restauree-2044"]
+    }
+  ],
+  "ephemeral": {
+    "title": "Exposition éphémère : 20 nuits de code",
+    "subtitle": "La Nuit de l'Info fête sa 20e édition (2007 → 2026)",
+    "description": "Une salle temporaire dédiée aux Nuitudiantes et Nuitudiants : celles et ceux qui, une nuit par an, transforment des idées en applications utiles.",
+    "items": [
+      { "year": 2007, "text": "Première édition : une nuit, un sujet, des équipes partout en France." },
+      { "year": 2012, "text": "Les défis partenaires se multiplient : accessibilité, écoconception, UX." },
+      { "year": 2020, "text": "Édition à distance : la nuit continue malgré la pandémie, en visio et sur les serveurs Discord." },
+      { "year": 2026, "text": "20e édition : trois sujets, un voyage vers 2046… et ce musée." }
+    ]
+  },
+  "secret": {
+    "title": "La salle des inventions ratées du futur",
+    "description": "Toutes les idées de 2046 n'étaient pas géniales. Le musée les expose avec tendresse, parce que l'échec fait partie de l'innovation.",
+    "items": [
+      { "emoji": "🧦", "title": "La chaussette connectée (2032)", "text": "Elle envoyait une notification à chaque pas. Abandonnée après 3 jours : la batterie tenait moins longtemps qu'un lavage." },
+      { "emoji": "☁️", "title": "Le cloud météo personnel (2037)", "text": "Un petit nuage privé au-dessus de chaque maison. Les voisins ont porté plainte pour vol de pluie." },
+      { "emoji": "🐌", "title": "Le réseau 9G (2039)", "text": "Si rapide que les pages arrivaient avant d'être demandées. Personne n'a compris ce qu'il avait cliqué." },
+      { "emoji": "🎰", "title": "Le distributeur de RAM (2026)", "text": "« Donnez-moi toute votre RAM. » Le stagiaire a dit oui. On cherche toujours." }
+    ]
+  }
+}

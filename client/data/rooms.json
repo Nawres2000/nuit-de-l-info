@@ -1,0 +1,8 @@
+[
+  { "id": "sante", "name": "Santé & Vivant", "emoji": "🧬", "color": "#e76f51", "description": "Soigner, comprendre et réparer le vivant : des ciseaux génétiques aux vaccins programmables." },
+  { "id": "espace", "name": "Espace & Cosmos", "emoji": "🔭", "color": "#7b8cde", "description": "Écouter l'Univers, photographier l'invisible et apprendre à voyager plus loin, ensemble." },
+  { "id": "planete", "name": "Planète & Climat", "emoji": "🌍", "color": "#2a9d8f", "description": "Réparer ce qui peut l'être : climat, océans, forêts et matériaux plus sobres." },
+  { "id": "numerique", "name": "Numérique & IA", "emoji": "💡", "color": "#e9c46a", "description": "Des ordinateurs dans nos poches aux intelligences artificielles frugales et responsables." },
+  { "id": "energie", "name": "Énergie & Matière", "emoji": "⚡", "color": "#f4a261", "description": "Comprendre la matière et produire une énergie propre, abondante et partagée." },
+  { "id": "societe", "name": "Société & Communs", "emoji": "🤝", "color": "#c77dff", "description": "Les aventures humaines collectives : coopérer, réparer, transmettre et inclure." }
+]
