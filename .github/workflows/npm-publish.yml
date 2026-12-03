@@ -1,0 +1,29 @@
+# Publishes litha-coffee-loader to npm when a tag "litha-v1.2.3" is pushed.
+# Requires the NPM_TOKEN repository secret.
+name: Publish litha-coffee-loader to npm
+
+on:
+  push:
+    tags: ['litha-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/litha-coffee-loader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm run build && npm test
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
