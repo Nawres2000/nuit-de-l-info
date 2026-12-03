@@ -1,0 +1,35 @@
+# Publishes both images to the public GitHub Container Registry (ghcr.io).
+name: Publish Docker images
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name (lowercase)
+        id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/musee2046" >> "$GITHUB_OUTPUT"
+      - name: Build & push tiny image
+        run: |
+          docker build -f Dockerfile.tiny -t ${{ steps.img.outputs.name }}:tiny .
+          docker push ${{ steps.img.outputs.name }}:tiny
+      - name: Build & push full-stack image
+        run: |
+          docker build -t ${{ steps.img.outputs.name }}:full -t ${{ steps.img.outputs.name }}:latest .
+          docker push ${{ steps.img.outputs.name }}:full
+          docker push ${{ steps.img.outputs.name }}:latest
