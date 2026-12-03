@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1
+# =============================================================================
+#  Défi « Le dRAMe de la pénurie » — smallest possible image of Musée 2046
+#  Result: a FROM scratch image of a few hundred KB containing the whole
+#  museum (static front-end, copilot in degraded mode running in the browser,
+#  litha-coffee-loader demo and pitch). Works 100% offline: no CDN, no curl.
+# =============================================================================
+
+# ---- Stage 1: compile a static, size-optimised HTTP server (musl) -----------
+FROM alpine:3.20 AS server
+RUN apk add --no-cache gcc musl-dev
+WORKDIR /src
+COPY docker/tiny/server.c .
+RUN gcc -Os -static -s -flto -fno-asynchronous-unwind-tables -fno-ident \
+        -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--build-id=none \
+        -o /tiny-server server.c
+
+# ---- Stage 2: assemble and pre-compress the site ----------------------------
+FROM alpine:3.20 AS site
+WORKDIR /www
+COPY client/ ./
+COPY pitch/ ./pitch/
+COPY packages/litha-coffee-loader/dist/ ./litha/dist/
+COPY packages/litha-coffee-loader/demo/ ./litha/demo/
+# gzip -9 replaces each file by file.gz: the server sends it with
+# Content-Encoding: gzip, so we store (and ship) only the compressed bytes.
+RUN find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' \
+        -o -name '*.svg' -o -name '*.webmanifest' \) -exec gzip -9n {} \; \
+ && find . -name '*.md' -delete
+
+# ---- Stage 3: nothing but the binary and the compressed files ---------------
+FROM scratch
+COPY --from=server /tiny-server /tiny-server
+COPY --from=site /www /www
+USER 65534:65534
+EXPOSE 8080
+ENTRYPOINT ["/tiny-server", "/www", "8080"]
