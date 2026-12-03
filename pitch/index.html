@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch — Le prompt de trop · Musée 2046</title>
+  <meta name="description" content="Pitch de 3 minutes du sujet national de la Nuit de l'Info 2026 sous forme de bande dessinée animée et narrée.">
+  <link rel="stylesheet" href="pitch.css">
+  <script type="module" src="player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#strip">Aller à la bande dessinée</a>
+  <header>
+    <p class="eyebrow">Défi Pitch · Nuit de l'Info 2026</p>
+    <h1>« Le prompt de trop »</h1>
+    <p>Une bande dessinée animée et narrée, 176 secondes chrono, pour raconter le sujet national 2026.</p>
+    <div class="controls" role="group" aria-label="Contrôles du pitch">
+      <button id="play" type="button">▶ Lancer le pitch</button>
+      <button id="restart" type="button">⟲ Recommencer</button>
+      <label><input type="checkbox" id="voice" checked> Narration vocale</label>
+      <span class="clock" aria-live="off"><span id="elapsed">0:00</span> / <span id="total">2:56</span></span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  </header>
+  <main>
+    <ol id="strip" class="strip" aria-label="Cases de la bande dessinée"></ol>
+    <section class="caption-box" aria-live="polite" aria-atomic="true">
+      <p id="caption">Appuyez sur « Lancer le pitch ». Les sous-titres s'affichent ici.</p>
+    </section>
+    <details class="script">
+      <summary>Lire le script complet</summary>
+      <ol id="script"></ol>
+    </details>
+  </main>
+  <footer><a href="../">← Retour au Musée 2046</a></footer>
+</body>
+</html>
