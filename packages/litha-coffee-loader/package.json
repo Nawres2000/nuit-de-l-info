@@ -1,0 +1,31 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Faites couler le café, pas les performances ! An accessible, framework-agnostic coffee-machine loading indicator (Web Component).",
+  "type": "module",
+  "main": "./dist/litha-coffee-loader.js",
+  "module": "./dist/litha-coffee-loader.js",
+  "browser": "./dist/litha-coffee-loader.iife.js",
+  "unpkg": "./dist/litha-coffee-loader.iife.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/litha-coffee-loader.js",
+      "default": "./dist/litha-coffee-loader.js"
+    },
+    "./iife": "./dist/litha-coffee-loader.iife.js"
+  },
+  "files": ["dist", "src", "types", "README.md", "LICENSE"],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/**/*.test.js\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": ["loader", "spinner", "progress", "coffee", "web-component", "custom-element", "accessibility", "a11y", "litha", "nuit-de-l-info"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Nawres2000/nuit-de-l-info.git", "directory": "packages/litha-coffee-loader" },
+  "homepage": "https://github.com/Nawres2000/nuit-de-l-info/tree/main/packages/litha-coffee-loader#readme",
+  "publishConfig": { "access": "public" }
+}

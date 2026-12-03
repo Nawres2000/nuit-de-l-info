@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>litha-coffee-loader — Démo</title>
+  <meta name="description" content="Démo du composant litha-coffee-loader : un indicateur de chargement en forme de machine à café, accessible et réutilisable.">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header>
+    <p class="eyebrow">Défi Litha Espresso Chartres · Nuit de l'Info 2026</p>
+    <h1>☕ litha-coffee-loader</h1>
+    <p class="tagline">Faites couler le café, pas les performances !</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="try">
+      <h2 id="try">Essayer le composant</h2>
+      <form id="controls" class="card">
+        <fieldset>
+          <legend>Boisson</legend>
+          <label><input type="radio" name="drink" value="espresso" checked> Espresso</label>
+          <label><input type="radio" name="drink" value="lungo"> Café long</label>
+          <label><input type="radio" name="drink" value="cappuccino"> Cappuccino</label>
+        </fieldset>
+        <fieldset>
+          <legend>Couleurs</legend>
+          <label>Machine <input type="color" name="machine" value="#2d2a28"></label>
+          <label>Accent <input type="color" name="accent" value="#c8742c"></label>
+          <label>Café <input type="color" name="coffee" value="#5b3a1e"></label>
+          <label>Fond <input type="color" name="background" value="#fffaf3"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Options</legend>
+          <label><input type="checkbox" name="sound"> Ambiance sonore (désactivée par défaut)</label>
+          <label><input type="checkbox" name="funny" checked> Messages humoristiques</label>
+          <label>Fermeture auto (ms) <input type="number" name="autoClose" value="1800" min="0" step="100"></label>
+        </fieldset>
+        <div class="buttons">
+          <button type="button" id="determinate">▶ Chargement réel (0 → 100 %)</button>
+          <button type="button" id="indeterminate">♾️ Durée inconnue (4 s)</button>
+          <button type="button" id="fetch">🌐 Envelopper une promesse (withCoffee)</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="inline-title">
+      <h2 id="inline-title">Mode intégré (sans popup)</h2>
+      <div class="card inline-demo">
+        <litha-coffee-loader id="inline" inline drink="cappuccino" title="Cappuccino en cours"></litha-coffee-loader>
+        <button type="button" id="inline-start">Lancer le cappuccino intégré</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="code-title">
+      <h2 id="code-title">En trois lignes</h2>
+<pre class="card"><code>npm install litha-coffee-loader
+
+import { createCoffeeLoader } from 'litha-coffee-loader';
+const loader = createCoffeeLoader({ drink: 'cappuccino' });
+loader.start();          // durée inconnue
+loader.setProgress(42);  // ou progression réelle 0 → 100
+loader.done();           // le café est prêt, la fenêtre disparaît</code></pre>
+    </section>
+
+    <section aria-labelledby="a11y-title">
+      <h2 id="a11y-title">Accessibilité</h2>
+      <ul class="card">
+        <li>Fenêtre modale <code>role="dialog"</code> avec focus piégé, fermeture à <kbd>Échap</kbd> et retour du focus.</li>
+        <li>Barre <code>role="progressbar"</code> avec <code>aria-valuenow</code> en mode déterminé.</li>
+        <li>Annonces vocales limitées (début, 25/50/75 %, fin) pour ne pas saturer les lecteurs d'écran.</li>
+        <li>Respect de <code>prefers-reduced-motion</code> et du mode contraste élevé (<code>forced-colors</code>).</li>
+        <li>Son désactivé par défaut, bouton <code>aria-pressed</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>MIT · Composant réalisé pour la Nuit de l'Info 2026 · Intégré au <a href="../../">Musée 2046</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+:root { --bg: #fffaf3; --ink: #2d2a28; --accent: #c8742c; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--ink); color: #fff; padding: 8px; z-index: 10; }
+header { text-align: center; padding: 48px 16px 24px; background: radial-gradient(circle at top, #f4e2cc, transparent 70%); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: #8a5a2b; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .2em 0; }
+.tagline { font-size: 1.2rem; margin: 0; }
+main { max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
+h2 { margin-top: 2em; }
+.card { background: #fff; border: 1px solid #ead9c4; border-radius: 16px; padding: 20px; box-shadow: 0 6px 20px rgb(90 60 30 / .08); }
+fieldset { border: 1px solid #ead9c4; border-radius: 12px; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 12px 20px; }
+legend { font-weight: 700; padding: 0 6px; }
+label { display: inline-flex; align-items: center; gap: 6px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; border: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px; }
+button:hover { background: #4a3f38; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+pre { overflow-x: auto; font-size: .9rem; }
+.inline-demo { display: grid; justify-items: center; gap: 12px; }
+footer { text-align: center; padding: 24px; font-size: .9rem; }
+a { color: #8a4a12; }
