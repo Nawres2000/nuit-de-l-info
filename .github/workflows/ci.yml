@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install server dependencies
+        run: npm --prefix server ci --no-audit --no-fund
+      - name: Build litha-coffee-loader
+        run: npm run build
+      - name: Vendored loader is up to date
+        run: git diff --exit-code client/vendor/
+      - name: Tests (client, server, package)
+        run: npm test
+
+  docker-tiny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the tiny image
+        run: docker build -f Dockerfile.tiny -t musee2046:tiny .
+      - name: Report image size
+        run: |
+          docker images musee2046:tiny
+          echo "### Tiny image: $(docker inspect -f '{{.Size}}' musee2046:tiny) bytes" >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test with no network
+        run: |
+          docker run -d --name tiny -p 8080:8080 musee2046:tiny
+          sleep 1
+          curl -fsS -o /dev/null http://localhost:8080/
+          curl -fsS -o /dev/null http://localhost:8080/data/exhibits.json
+          docker rm -f tiny

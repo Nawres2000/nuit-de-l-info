@@ -1,0 +1,39 @@
+# Hosts the museum on GitHub Pages (static: the copilot runs in degraded,
+# in-browser mode; deploy the Docker "full" image for the AI mode).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the static site
+        run: |
+          mkdir -p _site/litha
+          cp -r client/. _site/
+          rm -rf _site/test _site/package.json
+          cp -r pitch _site/pitch
+          cp -r packages/litha-coffee-loader/dist packages/litha-coffee-loader/demo _site/litha/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

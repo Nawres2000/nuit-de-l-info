@@ -1,0 +1,18 @@
+{
+  "name": "musee-2046",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Musée 2046 — Nuit de l'Info 2026: museum of humanity's achievements 2006-2046 + 5 partner challenges.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node --watch server/src/index.js",
+    "setup": "npm --prefix server install && npm run build",
+    "build": "npm --prefix packages/litha-coffee-loader run build && cp packages/litha-coffee-loader/dist/litha-coffee-loader.js client/vendor/",
+    "test": "npm --prefix client test && npm --prefix server test && npm --prefix packages/litha-coffee-loader test",
+    "docker:tiny": "docker build -f Dockerfile.tiny -t musee2046:tiny .",
+    "docker:full": "docker build -t musee2046:full ."
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
