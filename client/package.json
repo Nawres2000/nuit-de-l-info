@@ -1,0 +1,8 @@
+{
+  "name": "musee-2046-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Front-end of Musée 2046 (vanilla ES modules, no build step).",
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" }
+}
